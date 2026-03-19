@@ -1,11 +1,17 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+import os
+
 from app.routes.image_routes import router as image_router
 
 app = FastAPI()
 
-app.include_router(image_router)
+# Mount static files
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
+app.include_router(image_router)
 
 @app.get("/")
 def home():
-    return {"message": "Image AI Service Running 🚀"}
+    return FileResponse("app/static/index.html")

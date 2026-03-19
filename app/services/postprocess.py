@@ -1,6 +1,6 @@
 from app.model.labels import LABEL_MAP
 
-CONF_THRESHOLD = 0.3  # lower slightly
+CONF_THRESHOLD = 0.2  # Lowered to 0.2 for better sensitivity with new fine-tuned model
 
 
 def format_output(label, confidence):
@@ -9,20 +9,26 @@ def format_output(label, confidence):
         return {
             "disease": "Uncertain",
             "confidence": round(confidence, 2),
-            "message": "Try clearer leaf image"
+            "message": "Try a clearer or more close-up picture of the leaf."
         }
 
-    mapped = LABEL_MAP.get(label)
+    # Robust matching: lowercase and underscore-based
+    norm_label = label.lower().replace(" with ", "_").replace(" ", "_")
+    
+    # Check for direct mapping or normalized mapping
+    mapped = LABEL_MAP.get(norm_label) or LABEL_MAP.get(label.lower())
 
     if mapped:
         return {
             "disease": mapped["name"],
             "confidence": round(confidence, 2),
-            "cause": mapped["cause"],
-            "action": mapped["action"]
+            "cause": mapped.get("cause"),
+            "action": mapped.get("action")
         }
 
+    # If the model detects something outside our localized crop set
     return {
-        "disease": label,
-        "confidence": round(confidence, 2)
+        "disease": "Non-supported Crop",
+        "confidence": round(confidence, 2),
+        "message": f"Khet AI is optimized for Tomato, Potato, Chilli, Maize, and Tulsi. Detection: {label}"
     }

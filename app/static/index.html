@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khet AI | Leaf Disease Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            --secondary-gradient: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-glow: rgba(46, 204, 113, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(46, 204, 113, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(26, 188, 156, 0.15) 0px, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 3rem 1rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .upload-area:hover {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: #2ecc71;
+        }
+
+        /* Camera UI Styling */
+        #camera-container {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            display: none;
+            margin-bottom: 1.5rem;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        #preview-img {
+            max-width: 100%;
+            border-radius: 12px;
+            display: none;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .label {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2ecc71;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(46, 204, 113, 0.1);
+            border-top: 3px solid #2ecc71;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 1.5rem auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Icon Font */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Khet AI</h1>
+            <p class="subtitle">Precision Disease Detection for Your Farm</p>
+
+            <div id="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <div class="btn-group" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
+                    <button class="btn-primary" onclick="takeSnapshot()"><i class="fas fa-camera"></i> Capture</button>
+                    <button class="btn-secondary" onclick="stopCamera()"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+
+            <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Click to Upload or Snap a Picture</p>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Supports JPG, PNG</span>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="startCamera()"><i class="fas fa-camera"></i> Use Camera</button>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()"><i class="fas fa-file-upload"></i> Choose File</button>
+            </div>
+
+            <input type="file" id="file-input" accept="image/*">
+            
+            <img id="preview-img" src="" alt="Preview">
+
+            <div class="loader" id="loader"></div>
+
+            <div id="result">
+                <span class="label" id="result-label">Healthy</span>
+                <span class="confidence" id="result-confidence">Confidence: 98%</span>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-secondary);">
+                <i class="fas fa-info-circle"></i> Model optimized for field conditions and blurry inputs.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const previewImg = document.getElementById('preview-img');
+        const uploadArea = document.getElementById('upload-area');
+        const resultDiv = document.getElementById('result');
+        const resultLabel = document.getElementById('result-label');
+        const resultConfidence = document.getElementById('result-confidence');
+        const loader = document.getElementById('loader');
+        const video = document.getElementById('video');
+        const cameraContainer = document.getElementById('camera-container');
+
+        let stream = null;
+
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+                video.srcObject = stream;
+                cameraContainer.style.display = 'block';
+                uploadArea.style.display = 'none';
+                previewImg.style.display = 'none';
+                resultDiv.style.display = 'none';
+            } catch (err) {
+                alert("Could not access camera: " + err);
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            cameraContainer.style.display = 'none';
+            uploadArea.style.display = 'flex';
+        }
+
+        function takeSnapshot() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            canvas.toBlob((blob) => {
+                const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+                handleFile(file);
+                stopCamera();
+            }, 'image/jpeg');
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewImg.style.display = 'block';
+                resultDiv.style.display = 'none';
+                uploadImage(file);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function uploadImage(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            loader.style.display = 'block';
+
+            try {
+                const response = await fetch('/upload-image', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                
+                resultLabel.innerText = data.disease || "Unknown";
+                resultConfidence.innerText = `Confidence: ${(data.confidence * 100).toFixed(2)}%`;
+                
+                // Add extra info if available
+                let extraInfo = '';
+                if (data.cause) extraInfo += `<p style="margin-top:1rem; text-align:left;"><b>Cause:</b> ${data.cause}</p>`;
+                if (data.action) extraInfo += `<p style="margin-top:0.5rem; text-align:left;"><b>Recommendation:</b> ${data.action}</p>`;
+                
+                const infoDiv = document.getElementById('extra-info') || document.createElement('div');
+                infoDiv.id = 'extra-info';
+                infoDiv.innerHTML = extraInfo;
+                resultDiv.appendChild(infoDiv);
+
+                resultDiv.style.display = 'block';
+            } catch (err) {
+                alert("Upload failed: " + err);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,105 +1,74 @@
 CLASS_NAMES = [
-    "Apple Scab", "Apple Black Rot", "Apple Cedar Rust", "Apple Healthy",
-    "Blueberry Healthy",
-    "Cherry Powdery Mildew", "Cherry Healthy",
-    "Corn Cercospora Leaf Spot", "Corn Common Rust", "Corn Northern Leaf Blight", "Corn Healthy",
-    "Grape Black Rot", "Grape Esca", "Grape Leaf Blight", "Grape Healthy",
-    "Orange Haunglongbing",
-    "Peach Bacterial Spot", "Peach Healthy",
-    "Pepper Bell Bacterial Spot", "Pepper Bell Healthy",
-    "Potato Early Blight", "Potato Late Blight", "Potato Healthy",
-    "Raspberry Healthy",
-    "Soybean Healthy",
-    "Squash Powdery Mildew",
-    "Strawberry Leaf Scorch", "Strawberry Healthy",
-    "Tomato Bacterial Spot", "Tomato Early Blight", "Tomato Late Blight",
-    "Tomato Leaf Mold", "Tomato Septoria Leaf Spot",
-    "Tomato Spider Mites", "Tomato Target Spot",
-    "Tomato Mosaic Virus", "Tomato Yellow Leaf Curl Virus", "Tomato Healthy"
+    "Tomato_Healthy", "Tomato_Early_Blight", "Tomato_Late_Blight", "Tomato_Leaf_Spot",
+    "Potato_Healthy", "Potato_Early_Blight", "Potato_Late_Blight",
+    "Chilli_Healthy", "Chilli_Leaf_Curl",
+    "Maize_Healthy", "Maize_Rust",
+    "Tulsi_Healthy", "Tulsi_Fungal"
 ]
 
 LABEL_MAP = {
-    "Tomato Early Blight": {
-        "name": "Tomato fungal infection",
-        "cause": "Fungal disease due to moisture",
-        "action": "Spray fungicide and remove affected leaves"
+    # Tomato
+    "tomato_blight": {
+        "name": "Tomato Blight",
+        "cause": "Fungal infection (Late/Early Blight).",
+        "action": "Remove infected leaves and apply fungicide."
     },
-    "Tomato Late Blight": {
-        "name": "Severe tomato leaf disease",
-        "cause": "Water mold infection (spreads in humidity)",
-        "action": "Apply fungicide immediately and improve drainage"
+    "tomato_leaf_spot": {
+        "name": "Tomato Leaf Spot",
+        "cause": "Septoria or Bacterial spot.",
+        "action": "Avoid overhead watering; use copper spray."
     },
-    "Tomato Leaf Mold": {
-        "name": "Leaf mold disease",
-        "cause": "High humidity fungal growth",
-        "action": "Improve ventilation and apply fungicide"
+    "tomato_healthy": {
+        "name": "Healthy Tomato",
+        "cause": "No disease detected.",
+        "action": "Maintain monitoring."
     },
-    "Tomato Septoria Leaf Spot": {
-        "name": "Leaf spot disease",
-        "cause": "Fungal infection due to wet conditions",
-        "action": "Remove infected leaves and spray fungicide"
+    
+    # Potato
+    "potato_blight": {
+        "name": "Potato Blight",
+        "cause": "Phytophthora or Alternaria infection.",
+        "action": "Immediate fungicide application required."
     },
-    "Tomato Spider Mites": {
-        "name": "Pest attack (mites)",
-        "cause": "Insect infestation in dry conditions",
-        "action": "Use insecticide or neem oil spray"
+    "potato_healthy": {
+        "name": "Healthy Potato",
+        "cause": "No disease detected.",
+        "action": "No action needed."
     },
-    "Tomato Mosaic Virus": {
-        "name": "Viral disease",
-        "cause": "Virus spread through tools or insects",
-        "action": "Remove infected plants and disinfect tools"
+    
+    # Chilli
+    "chilli_leaf_curl": {
+        "name": "Chilli Leaf Curl Virus",
+        "cause": "Virus transmitted by whiteflies.",
+        "action": "Control whiteflies with sticky traps."
     },
-    "Tomato Yellow Leaf Curl Virus": {
-        "name": "Leaf curl virus",
-        "cause": "Whitefly-transmitted virus",
-        "action": "Control insects and remove infected plants"
-    },
-    "Tomato Healthy": {
-        "name": "Healthy plant",
-        "cause": "No disease detected",
-        "action": "No action needed"
-    },
-
-    "Potato Early Blight": {
-        "name": "Potato fungal infection",
-        "cause": "Fungal disease",
-        "action": "Apply fungicide and rotate crops"
-    },
-    "Potato Late Blight": {
-        "name": "Severe potato disease",
-        "cause": "Water mold infection",
-        "action": "Immediate fungicide spray required"
-    },
-    "Potato Healthy": {
-        "name": "Healthy plant",
-        "cause": "No disease detected",
-        "action": "No action needed"
+    "chilli_healthy": {
+        "name": "Healthy Chilli",
+        "cause": "Proper growth.",
+        "action": "No action needed."
     },
 
-    "Corn Common Rust": {
-        "name": "Rust disease",
-        "cause": "Fungal infection",
-        "action": "Use resistant seeds or fungicide"
+    # Maize
+    "maize_rust": {
+        "name": "Maize Rust",
+        "cause": "Puccinia sorghi fungi.",
+        "action": "Use rust-resistant varieties."
     },
-    "Corn Northern Leaf Blight": {
-        "name": "Leaf blight disease",
-        "cause": "Fungal infection",
-        "action": "Apply fungicide and monitor spread"
-    },
-    "Corn Healthy": {
-        "name": "Healthy plant",
-        "cause": "No disease detected",
-        "action": "No action needed"
+    "maize_healthy": {
+        "name": "Healthy Maize",
+        "cause": "Good soil health.",
+        "action": "Monitor regularly."
     },
 
-    "Pepper Bell Bacterial Spot": {
-        "name": "Bacterial leaf disease",
-        "cause": "Bacterial infection",
-        "action": "Use copper-based spray"
+    # Tulsi
+    "tulsi_fungal": {
+        "name": "Tulsi Fungal Infection",
+        "cause": "Airborne fungal pathogens.",
+        "action": "Spray neem oil; avoid excessive humidity."
     },
-    "Pepper Bell Healthy": {
-        "name": "Healthy plant",
-        "cause": "No disease detected",
-        "action": "No action needed"
+    "tulsi_healthy": {
+        "name": "Healthy Tulsi",
+        "cause": "Healthy sacred growth.",
+        "action": "Provide sunlight and fresh air."
     }
-}
+}
